@@ -3,6 +3,11 @@ services:
     build:
       dockerfile: Dockerfile.prod
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       - GIN_ENV=production
       - GIN_MODE=release
@@ -19,6 +24,11 @@ services:
   db:
     image: postgres:18-alpine
     restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     env_file:
       - .env
     volumes:

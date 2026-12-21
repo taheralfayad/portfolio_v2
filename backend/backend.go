@@ -201,6 +201,14 @@ func main() {
 		v1.GetBlog(c, db)
 	})
 
+	r.GET("/blog/:id", func(c *gin.Context) {
+		v1.GetBlogPreview(c, db)
+	})
+
+	r.HEAD("/blog/:id", func(c *gin.Context) {
+		v1.GetBlogPreview(c, db)
+	})
+
 	auth.PUT("/blogs/:id", func(c *gin.Context) {
 		v1.EditBlog(c, db)
 	})
